@@ -147,9 +147,9 @@ def send_otp(msisdn):
         logger.warning("OTP request rejected: HTTP %s; response=%s", response.status_code, body)
         return False
 
-    except requests.RequestException:
-        logger.exception("Network error while requesting OTP")
-        return False
+    except requests.RequestException as e:
+    logger.error("OTP NETWORK ERROR: %s", repr(e), exc_info=True)
+    return False
 
 
 def verify_otp(msisdn, otp):
